@@ -514,6 +514,13 @@ namespace VisionLibrary
             // Evaluate the expressions
             Image<Gray, byte> result = (Image<Gray, byte>)eDynamic.Evaluate();
             ScratchProcessFile("ImageArithmetic.bmp", result.Mat);
+
+            // 釋放分離出的通道; 公式只有單一通道(例如"G")時result就是該通道, 不可釋放
+            foreach (Image<Gray, byte> channel in bgr)
+            {
+                if (!ReferenceEquals(channel, result))
+                    channel.Dispose();
+            }
             return result;
 
         }
